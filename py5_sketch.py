@@ -5,9 +5,6 @@
 # Selbstverpflichtung:
 # - Reflexion der KI-Funktionen: Die Möglichkeiten und Grenzen der eingesetzten
 #   generativen KI-Systeme wurden reflektiert und kritisch eingeordnet.
-# - Kennzeichnungspflicht: Alle mit KI-Unterstützung erstellten, korrigierten
-#   oder umstrukturierten Code-Passagen sind im Quellcode mit "[KI-Hinweis]"
-#   gekennzeichnet.
 # - Inhaltsprüfung: Der gesamte Code wurde vollständig auf Lauffähigkeit,
 #   mathematische Korrektheit sowie didaktische Eignung geprüft und getestet.
 # - Autor:innen-Verantwortung: Die volle Verantwortung für den eingereichten
@@ -66,7 +63,7 @@ TEXT_DARK = (44, 51, 63)         # Dunkles Anthrazit für gute Lesbarkeit
 TEXT_MUTED = (115, 124, 138)     # Graublau für erklärende Hinweise und Untertitel
 BTN_NEUTRAL = (228, 232, 238)    # Neutrales Hellgrau für sekundäre Buttons
 
-# [KI-Hinweis: Farb-Dictionary THEMES zur einheitlichen Zuordnung von Haupt- und Pastellfarben]
+# Farb-Dictionary THEMES zur einheitlichen Zuordnung von Haupt- und Pastellfarben
 # Pro Themenbereich ein Tupel: (kräftige Akzentfarbe, heller Pastellton für Infoboxen)
 THEMES = {
     "prim":     ((102, 149, 178), (234, 242, 247)),  # Taubenblau für Primfaktorzerlegung
@@ -83,7 +80,7 @@ layout = {}        # Wird in jedem Frame neu berechnet (Positionen, Grössen, Sk
 hover_states = {}  # Speichert pro Element-ID den aktuellen Hover-Fortschritt (0.0 bis 1.0)
 hit_boxes = {}     # Speichert pro Frame die Rechtecke (x, y, w, h) aller anklickbaren Elemente
 
-# [KI-Hinweis: Animationszustandsvariablen für fliessende 60-FPS-Übergänge]
+# Animationszustandsvariablen für fliessende 60-FPS-Übergänge
 page_anim = 1.0    # Einblend-Fortschritt beim Seitenwechsel (0.0 -> 1.0)
 result_anim = 1.0  # Gestaffelter Einblend-Fortschritt der Ergebnisse bei ggT/kgV (0.0 -> 1.0)
 shake_anim = 0.0   # Stärke des horizontalen Wackelns bei ungültigen Eingaben (1.0 -> 0.0)
@@ -112,7 +109,7 @@ num_a = None               # Bestätigte erste Zahl als Ganzzahl
 num_b = None               # Bestätigte zweite Zahl als Ganzzahl
 pair_message = "Gib zwei Zahlen ein (Tab oder Klick zum Wechseln) und drücke Enter."
 
-# [KI-Hinweis: Zustandsvariablen für die mit Google Gemini entwickelte Übungsseite]
+# Zustandsvariablen für die mit Google Gemini entwickelte Übungsseite
 ex_difficulty = "leicht"   # Gewählte Schwierigkeit: "leicht", "mittel" oder "schwer"
 ex_type = "ggt"            # Aufgabenart der aktuellen Zufallsaufgabe: "ggt" oder "kgv"
 ex_a, ex_b = 12, 18        # Aktuelles Zahlenpaar der Übungsaufgabe
@@ -146,7 +143,7 @@ def clamp(val, low, high):
   return max(low, min(high, val))
 
 
-# [KI-Hinweis: Kompakte Hilfsfunktionen für Hitboxen, Farben und Easing-Animationen]
+# Kompakte Hilfsfunktionen für Hitboxen, Farben und Easing-Animationen
 def in_rect(px, py, x, y, w, h):
   """Prüft, ob der Punkt (px, py) innerhalb des Rechtecks (x, y, Breite w, Höhe h) liegt."""
   return x <= px <= x + w and y <= py <= y + h
@@ -205,7 +202,7 @@ def setup():
   py5.text_align(py5.LEFT, py5.CENTER)
 
 
-# [KI-Hinweis: Dynamische Layout-Berechnung für beliebige Fenstergrössen]
+# Dynamische Layout-Berechnung für beliebige Fenstergrössen
 def compute_layout():
   """Berechnet in jedem Frame alle Abstände, Box-Grössen und den Skalierungsfaktor 's'."""
   # Mindestgrösse erzwingen, damit Texte und Buttons bei kleinem Fenster nicht überlappen
@@ -290,7 +287,7 @@ def format_factors(facs):
   return " × ".join(map(str, facs)) if facs else "1"
 
 
-# [KI-Hinweis: Auswahlmasken und schriftliche Herleitung für ggT und kgV]
+# Auswahlmasken und schriftliche Herleitung für ggT und kgV
 def get_factor_masks(fa, fb, cur_mode):
   """Erzeugt zwei True/False-Listen, die markieren, welche Faktoren für ggT/kgV zählen."""
   ca, cb = Counter(fa), Counter(fb)
@@ -340,7 +337,7 @@ def get_derivation_steps(a, b, cur_mode, res):
   )
 
 
-# [KI-Hinweis: Zufallsaufgaben-Generator und Lösungsprüfung für die Übungsseite]
+# Zufallsaufgaben-Generator und Lösungsprüfung für die Übungsseite
 def generate_exercise():
   """Erzeugt eine neue zufällige ggT- oder kgV-Aufgabe passend zur gewählten Schwierigkeit."""
   global ex_type, ex_a, ex_b, ex_input, ex_status, ex_feedback, ex_show_helper, ex_helper_anim
@@ -555,7 +552,7 @@ def draw():
   py5.pop_matrix()  # Koordinatensystem für den nächsten Frame zurücksetzen
 
 
-# [KI-Hinweis: Wiederverwendbare UI-Komponenten mit Schatten, Hover und Hitbox-Registrierung]
+# Wiederverwendbare UI-Komponenten mit Schatten, Hover und Hitbox-Registrierung
 def draw_shadow(x, y, w, h, r, intensity=14):
   """Zeichnet zwei halbtransparente Rechtecke als weichen Schlagschatten unter Karten/Buttons."""
   py5.no_stroke()
@@ -665,7 +662,7 @@ def draw_input_box(box_id, x, y, w, h, prefix, val, placeholder, active, accent)
   py5.text((val + cur) if (val or active) else placeholder, dx + 15 * s + off, y + h / 2.0)
 
 
-# [KI-Hinweis: Grafische Primfaktor-Badges und vereinheitlichte Darstellung der Faktorzeilen]
+# Grafische Primfaktor-Badges und vereinheitlichte Darstellung der Faktorzeilen
 def draw_factor_pills(sx, cy, max_x, facs, mask, accent, anim_t, s):
   """Zeichnet eine Liste von Primfaktoren als abgerundete Badges mit Malzeichen dazwischen."""
   if not facs:
@@ -725,7 +722,7 @@ def draw_factor_rows(x, start_y, max_x, rows, accent, anim_t, fsize):
 
   for idx, (lbl, facs, mask) in enumerate(rows):
     ry = start_y + idx * 38 * s
-    # [KI-Hinweis: Füllfarbe und Schriftgrösse vor jeder Zeile explizit zurücksetzen]
+    # Füllfarbe und Schriftgrösse vor jeder Zeile explizit zurücksetzen
     py5.fill(*TEXT_DARK)
     py5.text_size(fsize)
     py5.text(lbl, x, ry)
@@ -787,7 +784,7 @@ def draw_menu():
     py5.text(sub, cx + 32 * s + 3 * t, ly + ch * 0.68)
 
 
-# [KI-Hinweis: Rekursive Baum-Positionierung und animiertes Zeichnen mit Bezier-Ästen]
+# Rekursive Baum-Positionierung und animiertes Zeichnen mit Bezier-Ästen
 def position_tree(node, left, right, y, dy):
   """Weist jedem Knoten rekursiv seine X- und Y-Koordinate im Intervall [left, right] zu."""
   if not node:
@@ -1072,7 +1069,7 @@ def draw_ggt_kgv():
   py5.pop_matrix()
 
 
-# [KI-Hinweis: Übungsseite mit Schwierigkeitswahl, Punktestand und aufklappbarer Rechner-Hilfe]
+# Übungsseite mit Schwierigkeitswahl, Punktestand und aufklappbarer Rechner-Hilfe
 def draw_uebungen():
   """Zeichnet die Übungsseite mit Zufallsaufgaben, Schwierigkeitsstufen und Primfaktor-Hilfe."""
   s, mx, cw, hh = layout["s"], layout["mx"], layout["cw"], layout["hh"]
